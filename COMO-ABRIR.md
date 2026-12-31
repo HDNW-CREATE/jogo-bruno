@@ -32,6 +32,8 @@ npm run juntar
 ## Publicar
 Envie o conteúdo da pasta `dist/` para qualquer hospedagem de site estático. Para gerar de novo: `npm run build`. No celular, jogue pelo endereço publicado, porque abrir o `JOGAR.html` direto dos arquivos nem sempre funciona nele.
 
+Pelo GitHub Pages: rode `npm run publicar`, que atualiza o `JOGAR.html` e a pasta `docs/`, e envie as mudanças. No repositório, em **Settings > Pages**, escolha **Deploy from a branch**, a branch do jogo e a pasta **/docs**. Só precisa escolher uma vez.
+
 ## Onde mudar as coisas
 Tudo em **`src/config.js`**, com comentário em cada número:
 

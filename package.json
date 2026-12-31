@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "juntar": "vite build && node scripts/juntar.mjs"
+    "juntar": "vite build && node scripts/juntar.mjs",
+    "publicar": "npm run juntar && node scripts/publicar.mjs"
   },
   "dependencies": {
     "three": "0.180.0"
