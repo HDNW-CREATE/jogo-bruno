@@ -140,9 +140,9 @@ export class Imagem {
     this.mFim = passe({
       tCor: u(null), tBrilho: u(null), uExp: u(LUZ.exposicao), uBrilho: u(0), uCinema: u(1), uVinheta: u(FORCAS.vinheta), uGrao: u(FORCAS.grao),
       uT: u(0), uPreto: u(0), uBranco: u(0), uPerigo: u(new THREE.Vector2()), uLados: u(0), uAsp: u(1),
-      tMasc: u(null), tTexto: u(null), uTexto: u(0), uTxCaixa: u(new THREE.Vector4(0, 0.7, 1, 0.2)), uTxDx: u(0), uTxBorra: u(0),
+      tMasc: u(null), tTexto: u(null), uTexto: u(0), uTxCaixa: u(new THREE.Vector4(0, 0.7, 1, 0.2)), uTxDx: u(0), uTxBorra: u(0), uTxFrente: u(0),
     }, /* glsl */`
-      varying vec2 v; uniform sampler2D tCor, tBrilho; uniform float uExp, uBrilho, uCinema, uVinheta, uGrao, uT, uPreto, uBranco, uLados, uAsp, uTexto, uTxDx, uTxBorra; uniform vec2 uPerigo; uniform sampler2D tMasc, tTexto; uniform vec4 uTxCaixa;
+      varying vec2 v; uniform sampler2D tCor, tBrilho; uniform float uExp, uBrilho, uCinema, uVinheta, uGrao, uT, uPreto, uBranco, uLados, uAsp, uTexto, uTxDx, uTxBorra, uTxFrente; uniform vec2 uPerigo; uniform sampler2D tMasc, tTexto; uniform vec4 uTxCaixa;
       float letra(vec2 p){ vec2 q = (p - uTxCaixa.xy) / uTxCaixa.zw; return q.x < 0. || q.x > 1. || q.y < 0. || q.y > 1. ? 0. : texture2D(tTexto, q).a; }
       // mesma curva ACES do Three.js (Stephen Hill)
       vec3 aces(vec3 c){ c *= uExp / .6;
@@ -173,7 +173,7 @@ export class Imagem {
           float a = 0., b = 0.; vec2 q = v - vec2(uTxDx, 0.);
           for (int i = -5; i <= 5; i++) { a += letra(q + vec2((float(i) + chi - .5) / 5. * uTxBorra, 0.)); } a /= 11.;
           for (int i = -2; i <= 2; i++) b += letra(q + vec2(float(i) * .004, .012)); b /= 5.;
-          float fundo = smoothstep(.62, .92, texture2D(tMasc, v).a) * uTexto;
+          float fundo = max(uTxFrente, smoothstep(.62, .92, texture2D(tMasc, v).a)) * uTexto; // em pé o escovão taparia as primeiras letras
           f = mix(f, f * .25, b * fundo * .8); f = mix(f, vec3(.823, .800, .644), a * fundo);
         }
         f *= 1. - uPreto;
@@ -251,7 +251,7 @@ export class Imagem {
     f.uVinheta.value = (EFEITOS.cinema ? FORCAS.vinheta : 0) * 2 + this.vinhetaExtra; f.uGrao.value = EFEITOS.cinema ? FORCAS.grao : 0; f.uT.value = this.tempo % 7;
     f.uPreto.value = this.preto; f.uBranco.value = this.branco; f.uPerigo.value.set(this.perigo, this.perigoLado); f.uLados.value = this.desfoqueLados; f.uAsp.value = this.w / this.h;
     f.tMasc.value = this.A.texture; f.uTexto.value = this.texto ? 1 : 0;
-    if (this.texto) { f.tTexto.value = this.texto.t; f.uTxCaixa.value.copy(this.texto.caixa); f.uTxDx.value = this.texto.dx; f.uTxBorra.value = this.texto.borra; }
+    if (this.texto) { f.tTexto.value = this.texto.t; f.uTxCaixa.value.copy(this.texto.caixa); f.uTxDx.value = this.texto.dx; f.uTxBorra.value = this.texto.borra; f.uTxFrente.value = this.texto.frente; }
     this.passar(this.mFim, null);
   }
 

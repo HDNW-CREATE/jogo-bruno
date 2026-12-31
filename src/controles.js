@@ -7,13 +7,15 @@ const curva = (p, cheio) => { const z = CORRIDA.zonaMorta, a = limitar((Math.abs
 export class Controles {
   /** aoTecla(nome): 'recomecar' | 'pausar' */
   constructor(aoTecla, alvo = document) {
-    this.modo = 'mouse'; this.mouse = 0; this.teclas = new Set(); this.botaoDireito = false; this.olhoTela = false; this.olharPreso = false; this.toque = false; this.dedo = null; this.dedoLado = 0;
+    this.modo = 'mouse'; this.mouse = 0; this.canto = 0; this.teclas = new Set(); this.botaoDireito = false; this.olhoTela = false; this.olharPreso = false; this.toque = false; this.dedo = null; this.dedoLado = 0;
     addEventListener('keydown', (e) => this.tecla(e, true, aoTecla)); addEventListener('keyup', (e) => this.tecla(e, false, aoTecla));
     addEventListener('blur', () => this.soltarTudo());
     alvo.addEventListener('pointermove', (e) => this.mover(e)); alvo.addEventListener('pointerdown', (e) => this.apertar(e));
     for (const n of ['pointerup', 'pointercancel']) alvo.addEventListener(n, (e) => this.soltar(e));
     alvo.addEventListener('contextmenu', (e) => e.preventDefault());
   }
+  /** O clique em JOGAR deixa o ponteiro num canto. Até ele passar pelo centro, parado ali não vale como direção. */
+  estacionarMouse() { this.canto = Math.abs(this.mouse) < 0.3 ? 0 : this.mouse; }
   soltarTudo() { this.teclas.clear(); this.botaoDireito = false; this.olhoTela = false; this.dedo = null; this.dedoLado = 0; }
 
   tecla(e, baixou, aoTecla) {
@@ -39,6 +41,7 @@ export class Controles {
     const p = (e.clientX / innerWidth) * 2 - 1;
     if (this.modo !== 'mouse' && Math.abs(p - this.mouseAntes) < 0.03) return;
     this.modo = 'mouse'; this.mouse = this.mouseAntes = p;
+    if (this.canto && (Math.abs(p) < 0.3 || p * this.canto < 0)) this.canto = 0;
   }
   apertar(e) {
     this.toque = true;
@@ -52,7 +55,7 @@ export class Controles {
   comando() {
     const t = this.teclas; let direita = 0;
     if (this.modo === 'teclado') direita = (t.has('KeyD') || t.has('ArrowRight') ? 1 : 0) - (t.has('KeyA') || t.has('ArrowLeft') ? 1 : 0);
-    else if (this.modo === 'dedo') direita = this.dedoLado; else direita = curva(this.mouse, 0.62);
+    else if (this.modo === 'dedo') direita = this.dedoLado; else direita = this.canto ? curva(Math.sign(this.canto) * Math.max(0, Math.abs(this.mouse) - Math.abs(this.canto)), 0.2) : curva(this.mouse, 0.62);
     const c = (this._c ??= {}); c.lateral = -direita; c.olhar = t.has('Space') || this.botaoDireito || this.olhoTela || this.olharPreso; c.toque = this.toque;
     return c;
   }

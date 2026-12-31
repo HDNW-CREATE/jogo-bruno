@@ -57,7 +57,7 @@ export class Jogo {
     this.som.ligar(); this.arrumarCenario('pista'); this.elenco.formar(this.pista.vagas); this.ir('contagem'); this.imagem.preto = 1; this.contaDe = segundos; this.numero = 0;
     this.corrida = new Corrida(this.pista, this.modo, this.semente ?? (Math.random() * 2 ** 31) | 0); this.sobra = 0; this.piloto = this.usarPiloto ? new Piloto(this.opPiloto) : null;
     const s = this.sorteio; this.agenda = [24, 58, 92].map((z) => z + s.entre(-10, 12)); if (s() < 0.4) this.agenda.pop();
-    this.hud.mostrar(null); this.hud.correndo(false); this.hud.zerarCorrida(); this.controles.consumir(); this.fimVoo = false;
+    this.hud.mostrar(null); this.hud.correndo(false); this.hud.zerarCorrida(); this.controles.consumir(); this.controles.estacionarMouse(); this.fimVoo = false;
     if (!this.jaEnsinou) this.hud.dizer('Corra para o lado em que o sabonete escorrega');
   }
 

@@ -169,7 +169,8 @@ export class TituloGigante {
   }
   /** t: tempo da cena. Entra com borrão horizontal em 0,4 s, quase saindo da tela. */
   animar(t, w, h) {
-    const emPe = h > w, larg = emPe ? 1.0 : 0.985, alto = Math.min(this.prop * larg * (w / h) * (emPe ? 2.3 : 1.06), 0.4), p = Math.min(1, t / 0.4), k = 1 - (1 - p) ** 3; this.caixa.set((1 - larg) / 2, 1 - (emPe ? 0.10 : 0.05) - alto, larg, alto); this.dx = -(1 - k) * 0.55; this.borra = (1 - k) * 0.35;
+    this.frente = h > w ? 1 : 0;
+    const emPe = h > w, larg = emPe ? 1.0 : 0.985, alto = Math.min(this.prop * larg * (w / h) * (emPe ? 2.3 : 1.06), 0.4), p = Math.min(1, t / 0.4), k = 1 - (1 - p) ** 3; this.caixa.set((1 - larg) / 2, 1 - (emPe ? 0.035 : 0.05) - alto, larg, alto); this.dx = -(1 - k) * 0.55; this.borra = (1 - k) * 0.35;
   }
 }
 export { MODOS };
