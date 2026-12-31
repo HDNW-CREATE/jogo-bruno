@@ -41,8 +41,10 @@ Tudo em **`src/config.js`**, com comentário em cada número:
 |---|---|
 | Título (aba e tela inicial) | `TITULO` |
 | Nome de quem persegue (avisos e tela de derrota) | `NOME_PERSEGUIDOR` |
-| Nomes, velocidades e jeito dos presos | `CORREDORES` |
+| Quem corre e quantos são (de 2 a 12) | `LARGADA` |
+| Nomes, velocidades e jeito dos presos | `PRESOS` |
 | Sua velocidade | `CORRIDA.velNormal`, `velEstavel`, `velPerigo` |
+| Força dos rivais | `RIVAIS.ritmo` e `impulso` (maior = mais difícil passar) |
 | Dificuldade do sabonete | `SABONETE.FUGA` e `TREMOR` (menor = mais fácil), `ATRITO` (maior = mais fácil) |
 | Rapidez do Bruno | `BRUNO.chega` e `chegaExtra`; `recua` é quanto cada olhada o afasta |
 | Modos | `MODOS` |

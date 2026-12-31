@@ -1,8 +1,8 @@
 # Bruno, o Terror do Chuveiro
 
-![Os doze presos na largada, cada um com seu sabonete](docs/capa.jpg)
+![Os quatro presos na largada, cada um com seu sabonete](docs/capa.jpg)
 
-Doze presos de toalha na Grande Corrida do Sabonete. Você é o Teco: atravesse o corredor sem deixar o sabonete cair, passe os outros onze e fuja do Bruno, o Fiscal do Banho. Quem ele pega ganha banho de espuma.
+Quatro presos de toalha na Grande Corrida do Sabonete. Você é o Teco: atravesse o corredor sem deixar o sabonete cair, passe os outros três e fuja do Bruno, o Fiscal do Banho. Quem ele pega ganha banho de espuma.
 
 Jogo 3D em primeira pessoa para navegador, feito em Three.js. Funciona com mouse, teclado ou toque, e uma partida dura cerca de 33 segundos.
 

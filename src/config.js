@@ -11,22 +11,35 @@ export const TITULO = 'Bruno, o Terror do Chuveiro';
 export const NOME_PERSEGUIDOR = 'Bruno';
 
 // ---------------------------------------------------------------- corredores
-// vaga: objeto largada_NN do cenário | vel: velocidade média (m/s)
+/**
+ * Quem corre, na ordem das vagas. As 4 primeiras são a fileira da frente
+ * (da direita para a esquerda da tela); cabem até 12, em três fileiras de 4.
+ * Troque por qualquer id de PRESOS. O 'teco' é você: precisa estar na lista.
+ */
+export const LARGADA = ['duda', 'teco', 'ramon', 'pipoca'];
+
+// Todos os presos do jogo. vel: velocidade média (m/s)
 // jeito: características lidas por rivais.js
-export const CORREDORES = [
-  { id: 'duda',     nome: 'Duda',     vaga: 1,  vel: 3.55, cor: '#3f7fd0', raio: 0.42, jeito: { desvio: 0.35, massa: 1.6 } },
-  { id: 'kenji',    nome: 'Kenji',    vaga: 2,  vel: 3.95, cor: '#f2f2f2', cor2: '#1b1b1b', raio: 0.34, jeito: { desvio: 0.8 } },
-  { id: 'ramon',    nome: 'Ramon',    vaga: 3,  vel: 3.80, cor: '#8a4fc0', raio: 0.34, jeito: { desvio: 0.9, massa: 2.4 } },
-  { id: 'pipoca',   nome: 'Pipoca',   vaga: 4,  vel: 3.70, cor: '#b6e23a', raio: 0.34, jeito: { desvio: 1.2, inquieto: true } },
-  { id: 'nino',     nome: 'Nino',     vaga: 5,  vel: 3.75, cor: '#3fae5a', raio: 0.34, jeito: { desvio: 1.3, miudo: true, massa: 0.7 } },
-  { id: 'caroco',   nome: 'Caroço',   vaga: 6,  vel: 3.65, cor: '#35c9c0', raio: 0.34, jeito: { desvio: 1, fecha: true } },
-  { id: 'jamal',    nome: 'Jamal',    vaga: 7,  vel: 3.90, cor: '#f0cf3a', raio: 0.34, jeito: { desvio: 1, arranque: true } },
-  { id: 'ferrugem', nome: 'Ferrugem', vaga: 8,  vel: 3.45, cor: '#ee8a34', raio: 0.42, jeito: { desvio: 0.7, massa: 1.8, escorrega: true } },
-  { id: 'seu_ari',  nome: 'Seu Ari',  vaga: 9,  vel: 3.40, cor: '#d8433a', raio: 0.34, jeito: { desvio: 0.8, firme: true } },
-  { id: 'teco',     nome: 'Teco',     vaga: 10, vel: 4.15, cor: '#ffffff', raio: 0.34, eu: true, jeito: {} },
-  { id: 'bigode',   nome: 'Bigode',   vaga: 11, vel: 3.60, cor: '#9a6a43', raio: 0.34, jeito: { desvio: 0.9, empurra: true, massa: 1.3 } },
-  { id: 'tonho',    nome: 'Tonho',    vaga: 12, vel: 3.50, cor: '#f29bbd', raio: 0.34, jeito: { desvio: 1 } },
+export const PRESOS = [
+  { id: 'duda',     nome: 'Duda',     vel: 3.55, cor: '#3f7fd0', raio: 0.42, jeito: { desvio: 0.35, massa: 1.6 } },
+  { id: 'kenji',    nome: 'Kenji',    vel: 3.95, cor: '#f2f2f2', cor2: '#1b1b1b', raio: 0.34, jeito: { desvio: 0.8 } },
+  { id: 'ramon',    nome: 'Ramon',    vel: 3.80, cor: '#8a4fc0', raio: 0.34, jeito: { desvio: 0.9, massa: 2.4 } },
+  { id: 'pipoca',   nome: 'Pipoca',   vel: 3.70, cor: '#b6e23a', raio: 0.34, jeito: { desvio: 1.2, inquieto: true } },
+  { id: 'nino',     nome: 'Nino',     vel: 3.75, cor: '#3fae5a', raio: 0.34, jeito: { desvio: 1.3, miudo: true, massa: 0.7 } },
+  { id: 'caroco',   nome: 'Caroço',   vel: 3.65, cor: '#35c9c0', raio: 0.34, jeito: { desvio: 1, fecha: true } },
+  { id: 'jamal',    nome: 'Jamal',    vel: 3.90, cor: '#f0cf3a', raio: 0.34, jeito: { desvio: 1, arranque: true } },
+  { id: 'ferrugem', nome: 'Ferrugem', vel: 3.45, cor: '#ee8a34', raio: 0.42, jeito: { desvio: 0.7, massa: 1.8, escorrega: true } },
+  { id: 'seu_ari',  nome: 'Seu Ari',  vel: 3.40, cor: '#d8433a', raio: 0.34, jeito: { desvio: 0.8, firme: true } },
+  { id: 'teco',     nome: 'Teco',     vel: 4.15, cor: '#ffffff', raio: 0.34, eu: true, jeito: {} },
+  { id: 'bigode',   nome: 'Bigode',   vel: 3.60, cor: '#9a6a43', raio: 0.34, jeito: { desvio: 0.9, empurra: true, massa: 1.3 } },
+  { id: 'tonho',    nome: 'Tonho',    vel: 3.50, cor: '#f29bbd', raio: 0.34, jeito: { desvio: 1 } },
 ];
+
+// Só quem está na largada. vaga: objeto largada_NN do cenário
+export const CORREDORES = LARGADA.map((id, i) => ({ ...PRESOS.find((p) => p.id === id), vaga: i + 1 }));
+
+/** Presos que não correm: os modelos deles nem são carregados. */
+export const DE_FORA = PRESOS.map((p) => p.id).filter((id) => !LARGADA.includes(id));
 
 // ------------------------------------------------------------------- corrida
 export const CORRIDA = {
@@ -96,14 +109,17 @@ export const BRUNO = {
 };
 
 // -------------------------------------------------------------------- rivais
+// ritmo, impulso e tombos estão acertados para 4 na largada, com você na fileira
+// da frente. Para voltar aos 12: ritmo 1, impulso 0.16, tombosMin 2, tombosMax 4.
 export const RIVAIS = {
-  variacao: 0.06,             // variação lenta de velocidade
+  ritmo: 1.08,                // multiplica a velocidade de todos eles
+  variacao: 0.06,            // variação lenta de velocidade
   elastico: 0.04,             // ajuste discreto para sempre ter alguém por perto
   visao: 4.0,                 // enxergam 4 m à frente
   latMax: 1.35, latAcel: 5.5,
-  tombosMin: 2, tombosMax: 4,
+  tombosMin: 0, tombosMax: 2,
   arranqueMetros: 30, arranque: 1.09,   // Jamal
-  impulso: 0.16, impulsoTempo: 5,       // largada forte: o pelotão abre antes de eu chegar nele
+  impulso: 0.30, impulsoTempo: 5,      // largada forte: o pelotão abre antes de eu chegar nele
   gentileza: 1.6,             // quanto abrem espaço para quem vem atrás (0 = nada)
   xMin: -1.68, xMax: 1.68,
 };

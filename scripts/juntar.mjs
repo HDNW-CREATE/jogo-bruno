@@ -4,6 +4,7 @@
 import { build } from 'vite';
 import { readFileSync, readdirSync, writeFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { DE_FORA } from '../src/config.js';
 
 const raiz = fileURLToPath(new URL('../', import.meta.url));
 
@@ -19,7 +20,7 @@ const sobrou = saida.filter((a) => a.type === 'asset' && !/\.(css|html)$/.test(a
 if (js.length !== 1) throw new Error(`esperava um bloco de código, vieram ${js.length}`);
 if (sobrou.length) throw new Error(`ficou arquivo de fora: ${sobrou.map((a) => a.fileName).join(', ')}`);
 
-const modelos = readdirSync(`${raiz}public/modelos`).filter((n) => n.endsWith('.glb')).sort()
+const modelos = readdirSync(`${raiz}public/modelos`).filter((n) => n.endsWith('.glb') && !DE_FORA.includes(n.slice(0, -4))).sort()
   .map((n) => `<script type="text/plain" id="glb-${n.slice(0, -4)}">${readFileSync(`${raiz}public/modelos/${n}`).toString('base64')}</script>`);
 
 // Dentro de um <script>, estas sequências fechariam a etiqueta antes da hora.

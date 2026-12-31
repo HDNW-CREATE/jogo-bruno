@@ -32,7 +32,7 @@ export class Jogo {
   }
   criarVoo() {
     const v = this.pista.vagas[CORREDORES.find((c) => c.eu).vaga], c = K.contagem.cam; this.vaga = v;
-    this.voo = new THREE.CatmullRomCurve3([new THREE.Vector3(...c), new THREE.Vector3(0.15, 2.5, -2.1), new THREE.Vector3(v.x - 0.45, 2.28, v.z + 0.15), new THREE.Vector3(v.x - 0.18, 1.86, v.z - 0.55), new THREE.Vector3(v.x, 1.62, v.z)], false, 'centripetal');
+    this.voo = new THREE.CatmullRomCurve3([new THREE.Vector3(...c), new THREE.Vector3(0.15, 2.5, (c[2] + v.z) / 2), new THREE.Vector3(v.x - 0.45, 2.28, v.z + 0.15), new THREE.Vector3(v.x - 0.18, 1.86, v.z - 0.55), new THREE.Vector3(v.x, 1.62, v.z)], false, 'centripetal');
   }
 
   // ================================================================== trocas

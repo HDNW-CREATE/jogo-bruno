@@ -1,4 +1,4 @@
-// Os 11 adversários: velocidade, escolha de caminho, encontrões, tombos e banhos.
+// Os adversários: velocidade, escolha de caminho, encontrões, tombos e banhos.
 import { RIVAIS as R, CORRIDA, BRUNO } from './config.js';
 import { criarRuido, limitar, aproximar } from './util.js';
 
@@ -9,7 +9,7 @@ export class Rivais {
     this.sorteio = sorteio; this.pocas = pocas; this.banhos = 0;
     this.lista = corredores.filter((c) => !c.eu).map((c) => ({
       cfg: c, id: c.id, x: vagas[c.vaga].x, z: vagas[c.vaga].z, vx: 0, vz: 0, r: c.raio, massa: c.jeito.massa || 1,
-      base: c.vel * (1 + sorteio.entre(-0.012, 0.012)), ruido: criarRuido(sorteio), fase: sorteio() * 100,
+      base: c.vel * R.ritmo * (1 + sorteio.entre(-0.012, 0.012)), ruido: criarRuido(sorteio), fase: sorteio() * 100,
       estado: 'correr', t: 0, alvoX: vagas[c.vaga].x, decidir: sorteio() * 0.2, troca: sorteio.entre(0.8, 2), espera: 0, reacao: sorteio.entre(0, 0.22),
       olhar: sorteio.entre(4, 14), fora: false, sumido: false, chegou: false, gesto: null, faixa: 0,
     }));

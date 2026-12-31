@@ -3,6 +3,7 @@
 //  - embutidos em base64 na própria página (JOGAR.html, sem servidor)
 import { TextureLoader } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DE_FORA } from './config.js';
 
 const TAMANHOS = { // bytes, só para a barra ter porcentagem real antes de cada resposta chegar
   pista_completa: 5320872, cela: 3631144, teco: 1091716, duda: 1040084, ramon: 1003020, caroco: 1025912, pipoca: 1148504,
@@ -54,7 +55,7 @@ async function baixar(nome, aoAndar) {
 
 /** Carrega tudo e devolve { nome: gltf }. aoProgredir recebe de 0 a 1. */
 export async function carregarModelos(aoProgredir) {
-  const nomes = Object.keys(TAMANHOS), loader = new GLTFLoader(), saida = {}, andou = {}, pronto = {};
+  const nomes = Object.keys(TAMANHOS).filter((n) => !DE_FORA.includes(n)), loader = new GLTFLoader(), saida = {}, andou = {}, pronto = {};
   const soma = nomes.reduce((s, n) => s + TAMANHOS[n], 0);
   const avisar = () => {
     let v = 0;

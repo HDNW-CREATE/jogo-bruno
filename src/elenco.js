@@ -1,4 +1,4 @@
-// Os 12 presos em cena: quem corre, quem cai, quem foi pro banho.
+// Os presos em cena: quem corre, quem cai, quem foi pro banho.
 import * as THREE from 'three';
 import { CORREDORES } from './config.js';
 import { Personagem, marcarAlfa } from './corredor.js';

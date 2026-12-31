@@ -21,7 +21,7 @@ export class Hud {
     const partes = {
       nomes: '<div class="nomes" aria-hidden="true"></div>',
       topo: `<div class="topo" aria-hidden="true"><div class="trilho"></div>${ICONE.chuveiro}</div>`,
-      canto: '<div class="canto"><div class="posicao placa"><b>12</b><small>/12</small></div><div class="tempo">0:00.00</div></div>',
+      canto: `<div class="canto"><div class="posicao placa"><b>${CORREDORES.length}</b><small>/${CORREDORES.length}</small></div><div class="tempo">0:00.00</div></div>`,
       botoes: `<div class="botoes"><button class="redondo pausar" aria-label="Pausar">${ICONE.pausa}</button><button class="redondo mudo" aria-label="Som">${ICONE.som}</button></div>`,
       olho: `<button class="olho pronto" aria-label="Olhar para trás">${ICONE.olho}<kbd>espaço</kbd></button>`,
       avisos: '<div class="avisos" role="status"></div>',
