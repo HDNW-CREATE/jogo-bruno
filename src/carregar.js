@@ -1,6 +1,7 @@
 // Carrega os GLB. Funciona de dois jeitos:
 //  - pela rede, a partir de public/modelos (npm run dev, dist/)
 //  - embutidos em base64 na própria página (JOGAR.html, sem servidor)
+import { TextureLoader } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const TAMANHOS = { // bytes, só para a barra ter porcentagem real antes de cada resposta chegar
@@ -15,6 +16,16 @@ function base64ParaBuffer(texto) {
   const b = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
   return b.buffer;
+}
+
+/**
+ * Alguns sites que hospedam o jogo proíbem fetch() de endereços blob:, que é como o GLTFLoader
+ * lê as texturas de dentro do GLB. Nesse caso, as mesmas texturas são lidas como imagem comum.
+ */
+async function prepararTexturas(loader) {
+  const url = URL.createObjectURL(new Blob(['ok']));
+  try { await fetch(url); } catch { loader.register((parser) => { parser.textureLoader = new TextureLoader(parser.options.manager); return { name: 'texturas_como_imagem' }; }); }
+  URL.revokeObjectURL(url);
 }
 
 async function baixar(nome, aoAndar) {
@@ -61,6 +72,7 @@ export async function carregarModelos(aoProgredir) {
       throw new Error(`O modelo "${nome}.glb" não carregou: ${e.message || e}`);
     }
   };
+  await prepararTexturas(loader);
   await Promise.all(PRIMEIROS.map(um));
   await Promise.all(nomes.filter((n) => !PRIMEIROS.includes(n)).map(um));
   return saida;
