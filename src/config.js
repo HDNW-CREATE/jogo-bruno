@@ -5,7 +5,7 @@
 // ============================================================================
 
 /** Nome do jogo: aba do navegador e tela inicial. */
-export const TITULO = 'Bruno, o Terror do Chuveiro';
+export const TITULO = 'Bruno, o Molestador';
 
 /** Nome curto do perseguidor, usado nos avisos e na tela de derrota. */
 export const NOME_PERSEGUIDOR = 'Bruno';
