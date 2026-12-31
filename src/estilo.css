@@ -33,6 +33,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--preto)
 .tempo { font-size: 20px; opacity: .92; margin-top: 4px; font-variant-numeric: tabular-nums; }
 .botoes { position: absolute; left: calc(var(--e) + 0px); top: calc(var(--t) + 48px); display: flex; gap: 8px; opacity: 0; transition: opacity .3s; }
 .botoes.sempre { opacity: 1; }
+.botoes.alto { left: auto; right: var(--d); top: calc(var(--t) + 12px); }
 .botoes.baixo { left: auto; right: var(--d); top: auto; bottom: calc(var(--b) + 10px); }
 .redondo { width: 40px; height: 40px; border-radius: 50%; background: rgba(5, 8, 7, .5) !important; display: grid; place-items: center; }
 .redondo svg { width: 20px; height: 20px; fill: none; stroke: var(--creme); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -45,6 +46,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--preto)
 
 /* ---------- olhar para trás */
 .olho { position: absolute; right: calc(var(--d) + 8px); bottom: calc(var(--b) + 14px); width: 84px; height: 84px; border-radius: 50%; background: rgba(5, 8, 7, .42) !important; opacity: 0; transition: opacity .3s; touch-action: none !important; }
+#hud:not(.correndo) .olho { pointer-events: none; } /* invisível fora da corrida: não pode roubar o clique */
 .olho svg { width: 100%; height: 100%; display: block; }
 .olho.pronto .anel { stroke: var(--rosa); }
 .olho.perigo { animation: pulsa .5s infinite alternate; }
@@ -88,7 +90,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--preto)
 .inicio { justify-content: space-between; background: linear-gradient(90deg, rgba(5, 8, 7, .72), rgba(5, 8, 7, .1) 62%, transparent), linear-gradient(0deg, rgba(5, 8, 7, .75), transparent 45%); opacity: 0; transition: opacity .6s; }
 .inicio.vem { opacity: 1; }
 .inicio h1 { margin: 5vh 0 0; font-size: min(21vh, 17.5vw); max-width: 6.2em; text-wrap: balance; text-shadow: 0 .03em .1em rgba(0, 0, 0, .7); color: var(--creme); }
-.inicio h1 em { display: block; font-style: normal; font-size: .52em; color: var(--rosa); margin-top: .12em; }
+.inicio h1 em { display: block; font-style: normal; font-size: .52em; color: var(--rosa); margin-top: .34em; }
 .inicio .base { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; flex-wrap: wrap; }
 .inicio .acoes { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .controles { display: grid; gap: 4px; font-size: 18px; text-shadow: 0 1px 4px #000; } .controles b { color: var(--rosa); }

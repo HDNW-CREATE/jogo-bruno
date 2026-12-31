@@ -1,9 +1,9 @@
 {
-  "name": "bruno-o-molestador",
+  "name": "bruno-o-terror-do-chuveiro",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Bruno, o molestador: a Grande Corrida do Sabonete",
+  "description": "Bruno, o Terror do Chuveiro: a Grande Corrida do Sabonete",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

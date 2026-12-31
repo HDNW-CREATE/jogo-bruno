@@ -1,4 +1,4 @@
-# Bruno, o molestador: como abrir
+# Bruno, o Terror do Chuveiro: como abrir
 
 ## Só jogar
 Dê dois cliques em **`JOGAR.html`**. O jogo inteiro está nesse arquivo e funciona sem internet, no Chrome, Edge, Firefox ou Safari. O som começa depois do primeiro clique.

@@ -65,7 +65,7 @@ export class Hud {
     for (const t of ['inicio', 'derrota', 'vitoria']) this[t].classList.toggle('oculto', t !== nome);
     if (nome === 'inicio') { void this.inicio.offsetWidth; this.inicio.classList.add('vem'); } else this.inicio.classList.remove('vem');
     this.botoes.classList.toggle('sempre', nome === 'inicio' || nome === 'derrota' || nome === 'vitoria');
-    this.botoes.querySelector('.pausar').classList.toggle('oculto', !!nome); this.botoes.classList.toggle('baixo', nome === 'derrota');
+    this.botoes.querySelector('.pausar').classList.toggle('oculto', !!nome); this.botoes.classList.toggle('baixo', nome === 'derrota'); this.botoes.classList.toggle('alto', nome === 'inicio');
   }
   correndo(v) { this.r.classList.toggle('correndo', v); }
   mostrarPausa(v) { this.pausa.classList.toggle('oculto', !v); }
