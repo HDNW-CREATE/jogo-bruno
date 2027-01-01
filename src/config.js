@@ -20,16 +20,18 @@ export const LARGADA = ['duda', 'teco', 'ramon', 'pipoca'];
 
 // Todos os presos do jogo. vel: velocidade média (m/s)
 // jeito: características lidas por rivais.js
+// Para trocar um nome, mude só o "nome". O "id" é o arquivo do modelo 3D
+// (public/modelos/id.glb) e o que a LARGADA usa: se mudar, o jogo não abre.
 export const PRESOS = [
-  { id: 'duda',     nome: 'Duda',     vel: 3.55, cor: '#3f7fd0', raio: 0.42, jeito: { desvio: 0.35, massa: 1.6 } },
-  { id: 'kenji',    nome: 'Kenji',    vel: 3.95, cor: '#f2f2f2', cor2: '#1b1b1b', raio: 0.34, jeito: { desvio: 0.8 } },
-  { id: 'ramon',    nome: 'Ramon',    vel: 3.80, cor: '#8a4fc0', raio: 0.34, jeito: { desvio: 0.9, massa: 2.4 } },
-  { id: 'pipoca',   nome: 'Pipoca',   vel: 3.70, cor: '#b6e23a', raio: 0.34, jeito: { desvio: 1.2, inquieto: true } },
-  { id: 'nino',     nome: 'Nino',     vel: 3.75, cor: '#3fae5a', raio: 0.34, jeito: { desvio: 1.3, miudo: true, massa: 0.7 } },
-  { id: 'caroco',   nome: 'Caroço',   vel: 3.65, cor: '#35c9c0', raio: 0.34, jeito: { desvio: 1, fecha: true } },
-  { id: 'jamal',    nome: 'Jamal',    vel: 3.90, cor: '#f0cf3a', raio: 0.34, jeito: { desvio: 1, arranque: true } },
-  { id: 'ferrugem', nome: 'Ferrugem', vel: 3.45, cor: '#ee8a34', raio: 0.42, jeito: { desvio: 0.7, massa: 1.8, escorrega: true } },
-  { id: 'seu_ari',  nome: 'Seu Ari',  vel: 3.40, cor: '#d8433a', raio: 0.34, jeito: { desvio: 0.8, firme: true } },
+  { id: 'duda',     nome: 'Ronaldo',         vel: 3.55, cor: '#3f7fd0', raio: 0.42, jeito: { desvio: 0.35, massa: 1.6 } },
+  { id: 'kenji',    nome: 'Pedro Lucio',     vel: 3.95, cor: '#f2f2f2', cor2: '#1b1b1b', raio: 0.34, jeito: { desvio: 0.8 } },
+  { id: 'ramon',    nome: 'João victor',     vel: 3.80, cor: '#8a4fc0', raio: 0.34, jeito: { desvio: 0.9, massa: 2.4 } },
+  { id: 'pipoca',   nome: 'Neguin',          vel: 3.70, cor: '#b6e23a', raio: 0.34, jeito: { desvio: 1.2, inquieto: true } },
+  { id: 'nino',     nome: 'JulioDOANUS',     vel: 3.75, cor: '#3fae5a', raio: 0.34, jeito: { desvio: 1.3, miudo: true, massa: 0.7 } },
+  { id: 'caroco',   nome: 'Boinardo',        vel: 3.65, cor: '#35c9c0', raio: 0.34, jeito: { desvio: 1, fecha: true } },
+  { id: 'jamal',    nome: 'Davi Molestitos', vel: 3.90, cor: '#f0cf3a', raio: 0.34, jeito: { desvio: 1, arranque: true } },
+  { id: 'ferrugem', nome: 'Jamal',           vel: 3.45, cor: '#ee8a34', raio: 0.42, jeito: { desvio: 0.7, massa: 1.8, escorrega: true } },
+  { id: 'seu_ari',  nome: 'igor',            vel: 3.40, cor: '#d8433a', raio: 0.34, jeito: { desvio: 0.8, firme: true } },
   { id: 'teco',     nome: 'Teco',     vel: 4.15, cor: '#ffffff', raio: 0.34, eu: true, jeito: {} },
   { id: 'bigode',   nome: 'Bigode',   vel: 3.60, cor: '#9a6a43', raio: 0.34, jeito: { desvio: 0.9, empurra: true, massa: 1.3 } },
   { id: 'tonho',    nome: 'Tonho',    vel: 3.50, cor: '#f29bbd', raio: 0.34, jeito: { desvio: 1 } },
